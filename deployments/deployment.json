@@ -1,0 +1,7 @@
+{
+  "network": "energychain_testnet",
+  "chainId": 262144,
+  "deployer": "0x014FA75DE75343a74daBa1e5A7Dc6880CF6B95c8",
+  "contract": "0x0517dFc4bc1b3827b69960b2c3b8EFF3C9b5a637",
+  "deployedAt": "2026-04-09T03:54:51.207Z"
+}

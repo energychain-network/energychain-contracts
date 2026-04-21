@@ -1,0 +1,29 @@
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+
+# Node
+node_modules/
+.npm/
+*.log
+
+# Coverage
+coverage/
+coverage.json
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Lockfiles regenerated on install
+package-lock.json
+yarn.lock
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
