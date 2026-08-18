@@ -262,6 +262,16 @@ async function tradeOnce(
 }
 
 async function main() {
+  // EnergyChain feemarket has no_base_fee=true so eth_gasPrice is 0; ethers
+  // would send gasPrice=0 and the tx would be rejected below min_gas_price.
+  // Pin a fixed cheap legacy gasPrice on the provider so every swap clears.
+  {
+    const gp = BigInt(process.env.GAS_PRICE_WEI || "1000000000"); // 1 gwei
+    const provider: any = ethers.provider;
+    const orig = provider.getFeeData.bind(provider);
+    provider.getFeeData = async () => new (ethers as any).FeeData(gp, null, null);
+  }
+
   const dep = await loadDeployment();
   const [rawSigner] = await ethers.getSigners();
   // NonceManager queues nonces locally so we can submit several txs per block

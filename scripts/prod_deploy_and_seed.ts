@@ -25,8 +25,22 @@ import * as path from "path";
 
 const RPC_URL = process.env.RPC_URL || "http://192.168.31.71:8545";
 
+// EnergyChain runs the feemarket with no_base_fee=true, so eth_gasPrice returns
+// 0. ethers would then send gasPrice=0, which falls below the chain's
+// min_gas_price floor and the tx never mines. Force a fixed, cheap legacy
+// gasPrice (override GAS_PRICE_WEI to tune) so every tx clears the floor.
+function pinGasPrice(provider: any) {
+  const gp = BigInt(process.env.GAS_PRICE_WEI || "1000000000"); // 1 gwei
+  const orig = provider.getFeeData.bind(provider);
+  provider.getFeeData = async () => {
+    const fd = await orig().catch(() => ({}));
+    return new (ethers as any).FeeData(gp, null, null); // gasPrice-only → legacy tx
+  };
+}
+
 async function main() {
   const provider = new ethers.JsonRpcProvider(RPC_URL);
+  pinGasPrice(provider);
   const network = await provider.getNetwork();
   console.log(`network: chainId=${network.chainId} url=${RPC_URL}`);
 
